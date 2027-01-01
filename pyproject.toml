@@ -2,9 +2,16 @@
 name = "snapjaws"
 version = "0.1.0"
 description = "A Claude Code skill that generates conventional‑changelog entries from git commit messages, helping maintainers keep release notes up‑to‑date automatically."
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = []
+dependencies = [
+    "click>=8.0",
+    "gitpython>=3.1",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+snapjaws = "snapjaws.cli:main"
 
 [project.optional-dependencies]
 dev = [
