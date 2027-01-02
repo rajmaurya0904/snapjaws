@@ -2,7 +2,7 @@
 
 **A Claude Code skill that generates conventional‑changelog entries from git commit messages, helping maintainers keep release notes up‑to‑date automatically.**
 
-<!-- THE PROBLEM: 2-3 concrete lines on the annoying thing this removes. -->
+Every release, someone has to scroll through a wall of commit messages and hand-write the changelog — or skip it and ship release notes that miss the breaking changes. Snapjaws reads your git history, groups the conventional commits by type, and emits a ready-to-paste changelog in seconds.
 
 ## Example
 
