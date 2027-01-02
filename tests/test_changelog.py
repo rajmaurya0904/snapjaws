@@ -84,3 +84,8 @@ def test_group_commits_by_type_ordering() -> None:
     assert grouped["fix"] == [c_fix]
     assert grouped["docs"] == [c_docs]
 
+
+def test_group_commits_by_type_empty_input() -> None:
+    grouped = group_commits_by_type([])
+    assert grouped == {}
+
