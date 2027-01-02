@@ -1,12 +1,32 @@
 # Snapjaws
 
-**A Claude Code skill that generates conventional‑changelog entries from git commit messages, helping maintainers keep release notes up‑to‑date automatically.**
+**A tool that reads your git history, parses conventional commit messages, and emits a ready-to-paste markdown changelog — so maintainers never hand-write release notes again.**
 
-Every release, someone has to scroll through a wall of commit messages and hand-write the changelog — or skip it and ship release notes that miss the breaking changes. Snapjaws reads your git history, groups the conventional commits by type, and emits a ready-to-paste changelog in seconds.
+Every release, someone scrolls through a wall of commit messages and hand-writes the changelog — or skips it and ships release notes that miss the breaking changes. Snapjaws walks your git history, groups commits by conventional type, and emits a formatted changelog in seconds.
 
 ## Example
 
-<!-- A real command and its REAL pasted output. Run it first. -->
+```bash
+snapjaws generate --since v1.0.0 --output CHANGELOG.md
+```
+
+```
+## [1.1.0] - 2024-04-10
+
+### Features
+
+- feat(auth): add OAuth2 login
+- feat(api): add users endpoint
+
+### Bug Fixes
+
+- fix(crash)!: resolve memory leak
+- fix(ui): correct button alignment
+
+### Documentation
+
+- docs(readme): update install instructions
+```
 
 ## Install
 
@@ -14,17 +34,27 @@ Every release, someone has to scroll through a wall of commit messages and hand-
 pip install -e ".[dev]"
 ```
 
+The package is not published to PyPI; install it editable from this checkout.
+
 ## Usage
 
-<!-- The 2-4 commands people actually need, one line each. -->
+- `snapjaws generate` — generate a changelog from git history (default: since latest tag).
+- `snapjaws generate --since v1.0.0` — only include commits after the given tag/commit.
+- `snapjaws generate --output CHANGELOG.md` — write to a file instead of stdout.
+- `snapjaws generate --format json` — emit JSON instead of markdown.
 
 ## How it works
 
-<!-- 3-6 bullets: what it checks, computes or produces. -->
+- **Conventional commit parsing** — each commit subject is matched against the conventional commit grammar (`type(scope)!: subject`), extracting type, optional scope, breaking-change marker (`!`), and description; non-conventional commits fall back to `type=unknown`.
+- **Git history traversal** — walks commits backward from HEAD (or from `--since`), collecting each commit's full message for parsing.
+- **Section grouping** — parsed commits are grouped by type in conventional-changelog precedence (feat, fix, docs, …), with unknown types last; each group gets a human-readable section title.
+- **Markdown generation** — emits a versioned header (`## [1.1.0] - 2024-04-10`), one section per commit type, and a `- type(scope)!: description` entry line per commit.
 
 ## Limitations
 
-<!-- Honest and short: what it does NOT do, known gaps. -->
+- Does not parse multi-line bodies or footers into structured fields beyond storing them raw.
+- Does not bump versions or create git tags; you supply the version/date.
+- Breaking-change detection relies on the `!` marker in the subject line only.
 
 ## Development
 
