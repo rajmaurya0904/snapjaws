@@ -1,6 +1,7 @@
 """CLI entry point for snapjaws."""
 
 from snapjaws import __version__
+from snapjaws.config import load_config
 
 # Attempt to import click; if unavailable, provide minimal stubs.
 try:
@@ -75,18 +76,40 @@ def main() -> None:
     "--output",
     "-o",
     default=None,
-    help="Output file (default: stdout)",
+    help="Output file (default: from config or stdout)",
 )
 @click.option(
     "--format",
     "-f",
     type=click.Choice(["markdown", "json"]),
-    default="markdown",
-    help="Output format",
+    default=None,
+    help="Output format (default: from config or markdown)",
 )
-def generate(since: str | None, output: str | None, format: str) -> None:
+@click.option(
+    "--config",
+    "-c",
+    default=None,
+    help="Path to config file (default: .snapjaws.yml)",
+)
+def generate(
+    since: str | None,
+    output: str | None,
+    format: str | None,
+    config: str | None,
+) -> None:
     """Generate a changelog from git commit history."""
-    click.echo(f"Generating changelog (since={since}, output={output}, format={format})")
+    # Load config file
+    cfg = load_config(config)
+
+    # CLI options override config values
+    output_path = output if output is not None else cfg.output_path
+    output_format = format if format is not None else "markdown"
+
+    click.echo(
+        f"Generating changelog (since={since}, output={output_path}, format={output_format})"
+    )
+    click.echo(f"Using commit types: {cfg.commit_types}")
+    click.echo(f"Using header template: {cfg.header_template}")
     # TODO: Implement actual changelog generation
 
 
