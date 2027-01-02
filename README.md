@@ -52,6 +52,10 @@ The package is not published to PyPI; install it editable from this checkout.
 
 ## Limitations
 
+- Requires conventional commit messages (type(scope)!: subject) to parse types; non-conventional commits fall back to `unknown`.
+- Depends on GitPython for git history traversal; not suitable for environments where GitPython cannot be installed.
+- Does not support monorepos; operates on a single repository's git history only.
+- Custom commit types require configuration via `.snapjaws.yml` `commit_types`; otherwise only the built-in types are recognised.
 - Does not parse multi-line bodies or footers into structured fields beyond storing them raw.
 - Does not bump versions or create git tags; you supply the version/date.
 - Breaking-change detection relies on the `!` marker in the subject line only.
